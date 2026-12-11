@@ -155,9 +155,8 @@
     if (window.LOGO_RIO_HOSTING) img.src = window.LOGO_RIO_HOSTING;
     else { img.style.visibility = "hidden"; document.getElementById("avisoLogo").hidden = false; }
   });
-  pdfjsLib.GlobalWorkerOptions.workerSrc = location.protocol === "file:"
-    ? "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"
-    : "pdf.worker.min.js";
+  // Ajudante do leitor de PDF: vem do mesmo lugar que o pdf.min.js (o site não tem cópia própria).
+  pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
   const $ = (id) => document.getElementById(id);
   const campos = ["hospede", "acomp", "endereco", "complemento", "datas", "telefone", "origem", "outras"];
   let fotos = []; // { url }
