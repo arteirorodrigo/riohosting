@@ -101,8 +101,6 @@
       <input type="text" id="c_datas">
       <label for="c_telefone">Telefone</label>
       <input type="text" id="c_telefone">
-      <label for="c_origem">Origem</label>
-      <input type="text" id="c_origem">
       <label for="c_outras">Outras informações</label>
       <textarea id="c_outras" placeholder="Ex.: chegam às 23h · carro placa ABC1D23"></textarea>
 
@@ -130,8 +128,7 @@
               <div><div class="rot">Telefone</div><div class="val" id="f_telefone"></div></div>
             </div>
             <div class="linha">
-              <div><div class="rot">Data de Entrada - Saída</div><div class="val" id="f_datas"></div></div>
-              <div><div class="rot">Origem</div><div class="val" id="f_origem"></div></div>
+              <div style="grid-column:1 / -1"><div class="rot">Data de Entrada - Saída</div><div class="val" id="f_datas"></div></div>
             </div>
             <div class="outras"><div class="rot">Outras informações</div><div class="val" id="f_outras"></div></div>
             <div class="docs">
@@ -141,7 +138,7 @@
           </div>
           <div class="rodape">
             <div class="lema">Sinta-se em casa, longe de casa.</div>
-            <div class="contato">Contato Rio Hosting<br><b>Ronaldo Sanches: 21 97965-1176</b></div>
+            <div class="contato">Contato Rio Hosting<br><b>Equipe: 21 97965-1176</b></div>
           </div>
         </div>
       </div>
@@ -158,7 +155,7 @@
   // Ajudante do leitor de PDF: vem do mesmo lugar que o pdf.min.js (o site não tem cópia própria).
   pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
   const $ = (id) => document.getElementById(id);
-  const campos = ["hospede", "acomp", "endereco", "complemento", "datas", "telefone", "origem", "outras"];
+  const campos = ["hospede", "acomp", "endereco", "complemento", "datas", "telefone", "outras"];
   let fotos = []; // { url }
 
   function atualizarFicha() {
@@ -170,7 +167,6 @@
     $("f_aptoTopo").textContent = v.complemento.replace(/^Apto\.?\s*/i, "");
     $("f_datas").textContent = v.datas;
     $("f_telefone").textContent = v.telefone;
-    $("f_origem").textContent = v.origem;
     $("f_outras").textContent = v.outras;
     const area = $("f_docs");
     area.innerHTML = "";
@@ -211,8 +207,9 @@
     aviso.className = "aviso"; aviso.textContent = "Lendo…";
     try {
       const dados = lerReservaAirbnb(await textoDoPdf(arq));
-      ["hospede", "endereco", "complemento", "datas", "telefone", "origem"].forEach((c) => { $("c_" + c).value = dados[c] || ""; });
-      const faltando = Object.entries(dados).filter(([, v]) => !v).map(([k]) => k);
+      const lidos = ["hospede", "endereco", "complemento", "datas", "telefone"];
+      lidos.forEach((c) => { $("c_" + c).value = dados[c] || ""; });
+      const faltando = lidos.filter((c) => !dados[c]);
       aviso.className = faltando.length ? "aviso erro" : "aviso ok";
       aviso.textContent = faltando.length ? "Lido, mas faltou: " + faltando.join(", ") + ". Preencha abaixo." : "Reserva lida. Confira os dados abaixo.";
     } catch (err) {
